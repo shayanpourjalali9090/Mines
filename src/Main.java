@@ -1,8 +1,27 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Main {
 
+	private static void checkFiles() {
+		Path dir = Paths.get(System.getProperty("user.home"), ".mines");
+		Path file = dir.resolve("times.txt");
+
+		try {
+			Files.createDirectories(dir);
+			if (Files.notExists(file)) {
+				Files.createFile(file);
+			}
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
 	public static void main(String[] args){
+		checkFiles();
+
 		Scanner sc=new Scanner(System.in);
 
 		System.out.print("Enter game in format (cols)x(rows)x(mines): ");
@@ -30,6 +49,7 @@ public class Main {
 			throw new RuntimeException(e);
 		}
 		Mines game =new Mines(rows,cols,mines);
+
 
 	}
 }

@@ -44,7 +44,7 @@ public class Board {
 					if (i==0 && j==0)continue;
 
 					Square neighbor=getSquare(square.row+i,square.col+j);
-					if (neighbor!=null && square!=neighbor){
+					if (neighbor!=null){
 						destroySquare(neighbor);
 					}
 				}
@@ -125,8 +125,6 @@ public class Board {
 				squares[row][col].draw(g);
 			}
 		}
-		System.out.println("Flag count="+flagCount);
-		System.out.println("bombCount="+bombCount);
 
 	}
 
