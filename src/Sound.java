@@ -10,12 +10,21 @@ public class Sound {
 		bgmusic,
 		angry,
 		scream,
+
+
+	}
+	public static boolean mute=false;
+	private static final SoundType[] digTypes={SoundType.dig,SoundType.dig2};
+	private static final SoundType[] allTypes={SoundType.explosion, SoundType.victory, SoundType.dig, SoundType.dig2, SoundType.tension, SoundType.bgmusic, SoundType.angry, SoundType.scream,};
+
+	public static void playAll(){
+		for (SoundType type:allTypes){
+			play(type);
+		}
 	}
 
-	private static final SoundType[] digTypes={SoundType.dig,SoundType.dig2};
-
 	public static void play(SoundType type){
-//		if (true)return;
+		if (mute)return;
 
 		if (type==SoundType.dig){
 			type=digTypes[new Random().nextInt(0, digTypes.length)];

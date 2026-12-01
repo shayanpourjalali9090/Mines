@@ -102,7 +102,6 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 
 		timeLabel.setText("0:00:000");
 		timer.stop();
-
 		for (ActionListener al:timer.getActionListeners())timer.removeActionListener(al);
 
 		timer.addActionListener(e->{
@@ -125,8 +124,8 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 		board.init();
 		this.setPreferredSize(new Dimension(Utils.SQUARE_SIZE*board.cols,Utils.SQUARE_SIZE*board.rows));
 		initTimer();
+		this.revalidate();
 		frame.pack();
-		repaint();
 		gameStop=false;
 	}
 
@@ -315,6 +314,8 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 	}
 
 	private void showNewGameDialog(JDialog parent){
+		Sound.play(Sound.SoundType.angry);
+
 		JDialog dialog=new JDialog();
 		dialog.setSize(new Dimension(500,350));
 		dialog.setAlwaysOnTop(true);
@@ -333,8 +334,6 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 
 		JTextField gameField=new JTextField();
 		gameField.setAlignmentX(Component.CENTER_ALIGNMENT);
-		gameField.setSize(new Dimension(100,50));
-		gameField.setPreferredSize(new Dimension(100,50));
 		gameField.setMaximumSize(new Dimension(100,50));
 		gameField.setFont(entryFont);
 
@@ -344,7 +343,7 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 		goButton.setFont(titleFont);
 
 		goButton.addActionListener(e->{
-			String entry=gameField.getText().toLowerCase();
+			String entry=gameField.getText().toLowerCase().strip();
 			boolean valid=true;
 			int count=0;
 			for (int i=0;i<entry.length();i++){
@@ -429,6 +428,16 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 		newGameButton.setBackground(Color.WHITE);
 		newGameButton.setForeground(Color.BLACK);
 
+		JButton muteButton=new JButton("Mute");
+		muteButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+		muteButton.setFont(buttonFont);
+		muteButton.setBackground(Color.WHITE);
+		muteButton.setForeground(Color.BLACK);
+
+		muteButton.addActionListener(e->{
+			Sound.playAll();
+		});
+
 		returnButton.addActionListener(e->{
 			closePauseMenu(dialog);
 		});
@@ -450,6 +459,8 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 		mainPanel.add(viewTimesButton);
 		mainPanel.add(buttonVerticalStrut);
 		mainPanel.add(newGameButton);
+		mainPanel.add(buttonVerticalStrut);
+		mainPanel.add(muteButton);
 
 		dialog.add(mainPanel);
 		dialog.add(returnButton,BorderLayout.SOUTH);
@@ -541,10 +552,10 @@ public class Mines extends JPanel implements MouseListener, MouseMotionListener,
 	@Override
 	public void keyPressed(KeyEvent keyEvent) {
 		if (gameStop)return;
-		if (keyEvent.getKeyCode()==KeyEvent.VK_SPACE){
+		if (keyEvent.getKeyCode()==KeyEvent.VK_F){
 			rightClick(tmpHover);
 		}
-		else if (keyEvent.getKeyCode()==KeyEvent.VK_W){
+		else if (keyEvent.getKeyCode()==KeyEvent.VK_SPACE){
 			leftClick(tmpHover);
 		}
 		else if (keyEvent.getKeyCode()==KeyEvent.VK_ESCAPE){
